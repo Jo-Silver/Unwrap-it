@@ -13,7 +13,7 @@ Open `script.js` and edit the values in `giftData`:
 
 ## Background trailer
 
-Put your trailer video next to the site as `trailer.mp4`, or change `trailerSrc` to the file name you want to use.
+Put your background video next to the site as `background_video.mp4`, or change `trailerSrc` to the file name you want to use.
 
 ## Run
 
