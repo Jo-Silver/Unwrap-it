@@ -2,8 +2,8 @@ const giftData = {
   message: "Happy birthday",
   gameTitle: "The Elder Scrolls IV: Oblivion Remastered",
   key: "XXXX-XXXX-XXXX-XXXX",
-  trailerSrc: "The-Elder-Scrolls-IV-Oblivion-Remastered_Media.mp4",
-  initialVolume: 0.2
+  trailerSrc: "background_video.mp4",
+  initialVolume: 0.15
 };
 
 const giftScreen = document.querySelector('[data-screen="gift"]');
