@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unwrap Your Present</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-screen screen is-active" data-screen="gift" aria-labelledby="gift-title">
+        <div class="orb orb-left"></div>
+        <div class="orb orb-right"></div>
+
+        <div class="gift-card">
+          <p class="eyebrow">A small surprise waits inside</p>
+          <h1 id="gift-title">Unwrap your present</h1>
+          <p class="lede">Click to reveal the gift.</p>
+          <button class="primary-button" id="unwrapButton" type="button">Unwrap present</button>
+        </div>
+      </section>
+
+      <section class="reveal-screen screen" data-screen="reveal" aria-labelledby="reveal-title" hidden>
+        <div class="video-backdrop">
+          <video id="backgroundVideo" autoplay loop playsinline></video>
+          <div class="video-overlay"></div>
+          <button id="audioButton" class="audio-button" hidden aria-pressed="false" aria-label="Toggle audio">🔈</button>
+          <input id="volumeSlider" class="volume-slider" type="range" min="0" max="100" value="20" hidden aria-label="Volume" />
+        </div>
+        <div class="reveal-card">
+          <p class="eyebrow" id="messageLine">Happy birthday</p>
+          <h2 id="reveal-title">You received Oblivion</h2>
+          <p class="details">Your gift is below. Use the copy button to grab it quickly.</p>
+
+          <div class="key-panel">
+            <label class="key-label" for="gameKey">Gift</label>
+            <div class="key-row">
+              <input id="gameKey" class="key-input" type="text" readonly aria-label="Gift" />
+              <button class="secondary-button" id="copyButton" type="button">Copy</button>
+            </div>
+            <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
