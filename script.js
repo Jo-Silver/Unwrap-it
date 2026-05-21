@@ -1,7 +1,7 @@
 const giftData = {
-  message: "Happy birthday",
+  message: "Happy Birthday",
   gameTitle: "The Elder Scrolls IV: Oblivion Remastered",
-  key: "XXXX-XXXX-XXXX-XXXX",
+  key: "8MB8I-LQRF5-WRMVT",
   trailerSrc: "background_video.mp4",
   initialVolume: 0.15
 };
