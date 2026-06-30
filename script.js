@@ -1,7 +1,7 @@
 const giftData = {
   message: "Happy Birthday",
-  gameTitle: "The Elder Scrolls IV: Oblivion Remastered",
-  key: "8MB8I-LQRF5-WRMVT",
+  gameTitle: "Warhammer 40,000: Space Marine 2",
+  key: "G4JGG-4LT5T-FNDR2",
   trailerSrc: "background_video.mp4",
   initialVolume: 0.15
 };
