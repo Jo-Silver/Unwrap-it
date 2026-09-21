@@ -1,6 +1,6 @@
 const giftData = {
-  message: "Happy Birthday",
-  gameTitle: "Warhammer 40,000: Space Marine 2",
+  message: "Happy Birthday from Silva and Nume",
+  gameTitle: "Hollow Knight: Silksong",
   key: "G4JGG-4LT5T-FNDR2",
   trailerSrc: "background_video.mp4",
   initialVolume: 0.15
