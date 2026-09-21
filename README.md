@@ -7,7 +7,7 @@ A small static gift reveal site.
 Open `script.js` and edit the values in `giftData`:
 
 - `message` for the greeting line
-- `gameTitle` for the game name
+- `gameTitles` for the list of game names
 - `key` for the gift key
 - `trailerSrc` for the background video file
 

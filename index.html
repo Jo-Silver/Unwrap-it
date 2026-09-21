@@ -29,24 +29,29 @@
 
       <section class="reveal-screen screen" data-screen="reveal" aria-labelledby="reveal-title" hidden>
         <div class="video-backdrop">
-          <video id="backgroundVideo" autoplay loop playsinline></video>
+          <div class="video-grid" aria-label="Gift videos">
+            <div class="video-slice">
+              <video class="gift-video" autoplay loop muted playsinline></video>
+            </div>
+            <div class="video-slice">
+              <video class="gift-video" autoplay loop muted playsinline></video>
+            </div>
+            <div class="video-slice">
+              <video class="gift-video" autoplay loop muted playsinline></video>
+            </div>
+          </div>
           <div class="video-overlay"></div>
           <button id="audioButton" class="audio-button" hidden aria-pressed="false" aria-label="Toggle audio">🔈</button>
           <input id="volumeSlider" class="volume-slider" type="range" min="0" max="100" value="20" hidden aria-label="Volume" />
         </div>
         <div class="reveal-card">
           <p class="eyebrow" id="messageLine">Happy birthday</p>
-          <h2 id="reveal-title">You received Oblivion</h2>
-          <p class="details">Your gift is below. Use the copy button to grab it quickly.</p>
+          <h2 id="reveal-title">You received</h2>
+          <ul class="game-list" id="gameList" aria-label="Gift games"></ul>
+          <p class="details">Your gift codes are below. Use the copy button to grab one quickly.</p>
 
-          <div class="key-panel">
-            <label class="key-label" for="gameKey">Gift</label>
-            <div class="key-row">
-              <input id="gameKey" class="key-input" type="text" readonly aria-label="Gift" />
-              <button class="secondary-button" id="copyButton" type="button">Copy</button>
-            </div>
-            <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
-          </div>
+          <div class="key-list" id="keyList" aria-label="Gift keys"></div>
+          <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
         </div>
       </section>
     </main>
