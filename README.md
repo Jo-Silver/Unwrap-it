@@ -1,20 +1,15 @@
-# Gift Website
+# UnwrapGG
 
-A small static gift reveal site.
+A static gift-page builder. Create a personalized greeting, add up to three games and gift codes, choose a highlight color, preview the reveal, and copy a link to share.
 
-## Customize
+## Create and share a gift
 
-Open `script.js` and edit the values in `giftData`:
+Open `index.html` in a browser, edit the message and game details, then choose **Preview your gift**. On the cover page, choose **Copy gift link** to share it. The recipient opens the link and unwraps the gift.
 
-- `message` for the greeting line
-- `gameTitles` for the list of game names
-- `key` for the gift key
-- `trailerSrc` for the background video file
+To share with other people, first publish this folder on a static web host. A link created while opening the local `index.html` file only works on your computer. Add a public MP4 URL, a file path, or a YouTube video link for each game before previewing. YouTube videos must allow embedding; links from `youtube.com` and `youtu.be` are supported. YouTube playback may start muted due to browser autoplay rules, so use the sound button if needed. The reveal displays three video slices and rotates which video's audio is heard.
 
-## Background trailer
+Gift details, including gift codes, are encoded in the share link. Only share it with the intended recipient.
 
-Put your background video next to the site as `background_video.mp4`, or change `trailerSrc` to the file name you want to use.
+## Run locally
 
-## Run
-
-Open `index.html` in a browser.
+Open `index.html` directly in a modern browser, or serve this folder from a static web server.
