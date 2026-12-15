@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07090f" />
+    <meta name="theme-color" content="#111316" />
     <title>unwrapit — Create a gift</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,64 +12,68 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
-    <script defer src="script.js?v=20261214-youtube"></script>
+    <script defer src="script.js?v=20261215-accent-gradient"></script>
   </head>
   <body>
     <main class="app-shell">
-      <a class="brand-mark" href="./" aria-label="unwrap-it home">unwrap<span>-it</span></a>
+      <header class="app-header">
+        <a class="brand-mark" href="./" aria-label="unwrap-it home">unwrap<span>-it</span></a>
+        <span class="header-title">Create a gift</span>
+        <nav class="header-actions" aria-label="Gift editor">
+          <button class="header-button" id="headerEditButton" type="button">Edit</button>
+          <button class="header-button" id="headerPreviewButton" type="button">Preview</button>
+        </nav>
+      </header>
 
       <section class="builder-screen screen is-active" data-screen="builder" aria-labelledby="builder-title">
         <div class="builder-card">
-          <p class="eyebrow">Make it personal</p>
-          <h1 id="builder-title">Create a gift</h1>
+          <h1 id="builder-title">Make it personal</h1>
           <p class="lede">Set up a surprise, then share its link with someone special.</p>
-          <p class="hosting-note">To share with someone, host this folder online first. Links created from a local file only work on your computer.</p>
 
           <form id="giftForm">
             <fieldset class="builder-section">
-              <legend>1. Your message</legend>
+              <legend>Your message</legend>
               <div class="form-grid message-fields">
                 <label>
-                  Small heading
+                  Title
                   <input id="smallMessage" type="text" maxlength="50" placeholder="Optional" />
                 </label>
                 <label>
-                  Greeting
+                  Message
                   <input id="mainMessage" type="text" maxlength="100" placeholder="Your greeting" required />
                 </label>
               </div>
             </fieldset>
 
             <fieldset class="builder-section">
-              <legend>2. Choose up to three gifts</legend>
-              <p class="section-hint">Add a game, its code, and a video for each slice. Use a public MP4 URL, hosted file path, or YouTube link (youtube.com or youtu.be).</p>
+              <legend>Choose up to three gifts</legend>
+              <p class="section-hint">Add a game, its code, and a YouTube link for each gift.</p>
               <div class="gift-options">
                 <div class="gift-option">
                   <h3>Gift 1</h3>
                   <label>Game name<input class="game-title-input" type="text" maxlength="80" placeholder="Game title" /></label>
-                  <label>Gift code<input class="game-key-input" type="text" maxlength="100" placeholder="Optional gift code" /></label>
-                  <label>Video URL<input class="video-src-input" type="text" placeholder="MP4 path or YouTube link" /></label>
+                  <label>Gift code<input class="game-key-input" type="text" maxlength="100" placeholder="Gift code" /></label>
+                  <label>Video URL<input class="video-src-input" type="text" placeholder="YouTube link" /></label>
                 </div>
                 <div class="gift-option">
                   <h3>Gift 2</h3>
                   <label>Game name<input class="game-title-input" type="text" maxlength="80" placeholder="Game title" /></label>
-                  <label>Gift code<input class="game-key-input" type="text" maxlength="100" placeholder="Optional gift code" /></label>
-                  <label>Video URL<input class="video-src-input" type="text" placeholder="MP4 path or YouTube link" /></label>
+                  <label>Gift code<input class="game-key-input" type="text" maxlength="100" placeholder="Gift code" /></label>
+                  <label>Video URL<input class="video-src-input" type="text" placeholder="YouTube link" /></label>
                 </div>
                 <div class="gift-option">
                   <h3>Gift 3</h3>
                   <label>Game name<input class="game-title-input" type="text" maxlength="80" placeholder="Game title" /></label>
-                  <label>Gift code<input class="game-key-input" type="text" maxlength="100" placeholder="Optional gift code" /></label>
-                  <label>Video URL<input class="video-src-input" type="text" placeholder="MP4 path or YouTube link" /></label>
+                  <label>Gift code<input class="game-key-input" type="text" maxlength="100" placeholder="Gift code" /></label>
+                  <label>Video URL<input class="video-src-input" type="text" placeholder="YouTube link" /></label>
                 </div>
               </div>
             </fieldset>
 
             <fieldset class="builder-section" id="layoutSection" hidden>
-              <legend>3. Choose video layout</legend>
+              <legend>Choose video layout</legend>
               <label for="videoLayout">Slice style
                 <select id="videoLayout">
-                  <option value="circle">Pie slices</option>
                   <option value="vertical">Side-by-side panels</option>
                   <option value="horizontal">Stacked panels</option>
                 </select>
@@ -77,9 +81,19 @@
             </fieldset>
 
             <fieldset class="builder-section appearance-section">
-              <legend>4. Pick your accent</legend>
-              <label class="color-picker-label" for="accentColor">Accent color</label>
-              <input id="accentColor" type="color" value="#ff465f" />
+              <legend>Pick your accent colour</legend>
+              <button
+                class="accent-picker-trigger"
+                id="accentPickerButton"
+                type="button"
+                aria-label="Choose accent color"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="accentDialog"
+              >
+                <span class="accent-preview" id="accentPreview" aria-hidden="true"></span>
+                <span>Change</span>
+              </button>
             </fieldset>
 
             <p class="form-feedback" id="formFeedback" role="status"></p>
@@ -87,6 +101,33 @@
           </form>
         </div>
       </section>
+
+      <dialog class="accent-dialog" id="accentDialog" aria-labelledby="accentDialogTitle">
+        <div class="accent-dialog-content">
+          <div class="accent-dialog-header">
+            <div>
+              <h2 id="accentDialogTitle">Choose an accent colour</h2>
+              <p>Use the gradient field to choose a color.</p>
+            </div>
+            <button class="accent-dialog-close" id="closeAccentDialog" type="button" aria-label="Close">×</button>
+          </div>
+          <div
+            class="accent-spectrum"
+            id="accentSpectrum"
+            tabindex="0"
+            role="group"
+            aria-label="Color gradient"
+            aria-describedby="accentSpectrumHelp"
+          >
+            <span class="accent-spectrum-handle" id="accentSpectrumHandle" aria-hidden="true"></span>
+          </div>
+          <p class="visually-hidden" id="accentSpectrumHelp">Click or drag to choose saturation and brightness. Use arrow keys when focused.</p>
+          <label class="accent-hue-label" for="accentHue">Hue</label>
+          <input class="accent-hue-slider" id="accentHue" type="range" min="0" max="360" value="0" />
+          <input id="accentColor" type="hidden" value="#d65f5d" />
+          <button class="secondary-button accent-done-button" id="doneAccentDialog" type="button">Done</button>
+        </div>
+      </dialog>
 
       <section class="hero-screen screen" data-screen="gift" aria-labelledby="cover-title" hidden>
         <div class="orb orb-left"></div>
@@ -98,7 +139,6 @@
           <button class="primary-button" id="unwrapButton" type="button">Unwrap present</button>
           <div class="cover-actions">
             <button class="text-button" id="copyLinkButton" type="button">Copy gift link</button>
-            <button class="text-button" id="editGiftButton" type="button">Edit gift</button>
           </div>
           <p class="copy-feedback" id="linkFeedback" aria-live="polite"></p>
         </div>
@@ -118,7 +158,7 @@
             </div>
           </div>
           <div class="video-overlay"></div>
-          <button id="audioButton" class="audio-button" hidden aria-pressed="false" aria-label="Toggle audio">🔈</button>
+          <button id="audioButton" class="audio-button is-muted" hidden aria-pressed="false" aria-label="Unmute videos">🔇</button>
           <input id="volumeSlider" class="volume-slider" type="range" min="0" max="100" value="20" hidden aria-label="Volume" />
         </div>
         <div class="reveal-card">
@@ -129,7 +169,7 @@
           <p class="details">Your gift codes are below. Use the copy button to grab one quickly.</p>
           <div class="key-list" id="keyList" aria-label="Gift keys"></div>
           <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
-          <button class="text-button edit-from-reveal" id="editGiftFromReveal" type="button">Create another gift</button>
+          <button class="text-button edit-from-reveal" id="editGiftFromReveal" type="button">Edit this gift</button>
         </div>
       </section>
     </main>
