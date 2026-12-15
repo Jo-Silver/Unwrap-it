@@ -1,4 +1,4 @@
-# UnwrapGG
+# unwrap-it
 
 A static gift-page builder. Create a personalized greeting, add up to three games and gift codes, choose a highlight color, preview the reveal, and copy a link to share.
 
