@@ -26,7 +26,6 @@ jobs:
               'index.html',
               'script.js',
               'styles.css',
-              'background_video.mp4',
           ]
 
           missing = [name for name in required_files if not Path(name).exists()]
@@ -45,4 +44,3 @@ jobs:
             README.md
             script.js
             styles.css
-            background_video.mp4
