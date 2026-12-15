@@ -65,8 +65,19 @@
               </div>
             </fieldset>
 
+            <fieldset class="builder-section" id="layoutSection" hidden>
+              <legend>3. Choose video layout</legend>
+              <label for="videoLayout">Slice style
+                <select id="videoLayout">
+                  <option value="circle">Pie slices</option>
+                  <option value="vertical">Side-by-side panels</option>
+                  <option value="horizontal">Stacked panels</option>
+                </select>
+              </label>
+            </fieldset>
+
             <fieldset class="builder-section appearance-section">
-              <legend>3. Pick your accent</legend>
+              <legend>4. Pick your accent</legend>
               <label class="color-picker-label" for="accentColor">Accent color</label>
               <input id="accentColor" type="color" value="#ff465f" />
             </fieldset>
@@ -95,7 +106,7 @@
 
       <section class="reveal-screen screen" data-screen="reveal" aria-labelledby="reveal-title" hidden>
         <div class="video-backdrop">
-          <div class="video-grid" aria-label="Gift videos">
+          <div class="video-grid" aria-label="Gift videos" data-layout="none">
             <div class="video-slice">
               <video class="gift-video" autoplay loop muted playsinline></video>
             </div>

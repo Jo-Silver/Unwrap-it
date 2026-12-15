@@ -3,11 +3,7 @@ const defaultGift = {
   message: "",
   accent: "#ff465f",
   initialVolume: 0.15,
-  gifts: [
-    { title: "", key: "", video: "" },
-    { title: "", key: "", video: "" },
-    { title: "", key: "", video: "" }
-  ]
+  gifts: []
 };
 
 const builderScreen = document.querySelector('[data-screen="builder"]');
@@ -17,6 +13,9 @@ const giftForm = document.getElementById("giftForm");
 const unwrapButton = document.getElementById("unwrapButton");
 const giftVideos = [...document.querySelectorAll(".gift-video")];
 const videoSlices = [...document.querySelectorAll(".video-slice")];
+const videoGrid = document.querySelector(".video-grid");
+const layoutSection = document.getElementById("layoutSection");
+const videoLayout = document.getElementById("videoLayout");
 const messageLine = document.getElementById("messageLine");
 const revealTitle = document.getElementById("reveal-title");
 const coverEyebrow = document.getElementById("cover-eyebrow");
@@ -32,11 +31,36 @@ const videoOverlay = document.querySelector(".video-overlay");
 const accentColor = document.getElementById("accentColor");
 let giftData = defaultGift;
 let activeAudioIndex = 0;
+let activeVideoCount = 0;
 let audioEnabled = false;
 let audioRotationTimer;
 let youtubeApiPromise;
 const youtubePlayers = Array(giftVideos.length).fill(null);
 const youtubeReady = Array(giftVideos.length).fill(false);
+
+function updateLayoutOptions(preferredLayout) {
+  const giftCount = [...document.querySelectorAll(".game-title-input")]
+    .filter((input) => input.value.trim()).length;
+  const currentLayout = preferredLayout || videoLayout.value;
+  const options = giftCount === 3
+    ? [["circle", "Pie slices"], ["vertical", "Side-by-side panels"], ["horizontal", "Stacked panels"]]
+    : giftCount === 2
+      ? [["vertical", "Side-by-side panels"], ["horizontal", "Stacked panels"]]
+      : [];
+
+  layoutSection.hidden = giftCount < 2;
+  videoLayout.replaceChildren();
+  options.forEach(([value, label]) => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    videoLayout.appendChild(option);
+  });
+  if (options.length) {
+    const fallbackLayout = giftCount === 3 ? "circle" : "vertical";
+    videoLayout.value = options.some(([value]) => value === currentLayout) ? currentLayout : fallbackLayout;
+  }
+}
 
 function isYouTubeLink(source) {
   return /^(?:https?:\/\/)?(?:www\.)?(?:youtube\.com|youtu\.be|m\.youtube\.com|youtube-nocookie\.com)(?:\/|$)/i.test(source.trim());
@@ -107,8 +131,12 @@ function showScreen(screenToShow) {
 }
 
 function setActiveAudio(index) {
-  activeAudioIndex = index % giftVideos.length;
+  activeAudioIndex = activeVideoCount ? index % activeVideoCount : 0;
   giftVideos.forEach((video, videoIndex) => {
+    if (videoIndex >= activeVideoCount) {
+      video.muted = true;
+      return;
+    }
     const shouldPlayAudio = audioEnabled && videoIndex === activeAudioIndex;
     if (youtubePlayers[videoIndex] && youtubeReady[videoIndex]) {
       youtubePlayers[videoIndex].setVolume(Math.round(video.volume * 100));
@@ -163,12 +191,15 @@ function renderGift(data) {
   document.documentElement.style.setProperty("--accent", data.accent);
   accentColor.value = data.accent;
   document.querySelectorAll(".gift-option").forEach((option, index) => {
-    const gift = data.gifts[index];
-    if (!gift) return;
+    const gift = data.gifts[index] || { title: "", key: "", video: "" };
     option.querySelector(".game-title-input").value = gift.title;
     option.querySelector(".game-key-input").value = gift.key;
     option.querySelector(".video-src-input").value = gift.video;
   });
+  updateLayoutOptions(data.layout);
+  activeVideoCount = data.gifts.length;
+  videoGrid.dataset.layout = activeVideoCount > 1 ? data.layout : "none";
+  videoGrid.dataset.sliceCount = String(activeVideoCount);
   gameList.replaceChildren();
   keyList.replaceChildren();
 
@@ -183,6 +214,7 @@ function renderGift(data) {
 
   giftVideos.forEach((video, index) => {
     const source = data.gifts[index] && data.gifts[index].video;
+    videoSlices[index].hidden = index >= activeVideoCount;
     video.hidden = false;
     if (!source || isYouTubeLink(source)) video.removeAttribute("src");
     else video.src = source;
@@ -208,13 +240,15 @@ function getGiftFromForm() {
   if (activeGifts.some((gift) => isYouTubeLink(gift.video) && !getYouTubeVideoId(gift.video))) {
     throw new Error("Enter a valid YouTube video link (youtube.com or youtu.be).");
   }
+  const layout = activeGifts.length === 1 ? "none" : videoLayout.value;
 
   return {
     smallMessage: document.getElementById("smallMessage").value.trim(),
     message: document.getElementById("mainMessage").value.trim(),
     accent: accentColor.value,
     initialVolume: defaultGift.initialVolume,
-    gifts
+    layout,
+    gifts: activeGifts
   };
 }
 
@@ -234,7 +268,8 @@ function decodeGift(value) {
     typeof parsed.message !== "string" ||
     !/^#[0-9a-f]{6}$/i.test(parsed.accent) ||
     !Array.isArray(parsed.gifts) ||
-    parsed.gifts.length !== 3 ||
+    parsed.gifts.length < 1 ||
+    parsed.gifts.length > 3 ||
     parsed.gifts.some((gift) =>
       !gift ||
       typeof gift.title !== "string" ||
@@ -245,6 +280,17 @@ function decodeGift(value) {
   ) {
     throw new Error("Invalid gift link.");
   }
+  parsed.gifts = parsed.gifts.filter((gift) => gift.title.trim());
+  if (!parsed.gifts.length) throw new Error("Invalid gift link.");
+  if (!parsed.layout) {
+    parsed.layout = parsed.gifts.length === 3 ? "circle" : parsed.gifts.length === 2 ? "vertical" : "none";
+  }
+  const validLayouts = parsed.gifts.length === 3
+    ? ["circle", "vertical", "horizontal"]
+    : parsed.gifts.length === 2
+      ? ["vertical", "horizontal"]
+      : ["none"];
+  if (!validLayouts.includes(parsed.layout)) throw new Error("Invalid gift link.");
   return parsed;
 }
 
@@ -384,12 +430,16 @@ document.getElementById("copyLinkButton").addEventListener("click", copyGiftLink
 document.getElementById("editGiftButton").addEventListener("click", () => showScreen(builderScreen));
 document.getElementById("editGiftFromReveal").addEventListener("click", () => showScreen(builderScreen));
 unwrapButton.addEventListener("click", showRevealScreen);
+document.querySelectorAll(".game-title-input").forEach((input) => {
+  input.addEventListener("input", () => updateLayoutOptions());
+});
 
 audioButton.addEventListener("click", () => {
   audioEnabled = !audioEnabled;
   if (audioEnabled) {
     giftVideos.forEach((video, index) => {
-      if (giftData.gifts[index].video && !isYouTubeLink(giftData.gifts[index].video)) {
+      const gift = giftData.gifts[index];
+      if (gift && gift.video && !isYouTubeLink(gift.video)) {
         video.play();
       }
     });
