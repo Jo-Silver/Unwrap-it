@@ -1,17 +1,15 @@
 # unwrap-it
 
-A static gift-page builder. Create a personalized greeting, add up to three games and gift codes, choose a highlight color, preview the reveal, and copy a link to share.
+unwrap-it lets you turn game gifts into a personalized online surprise. Add a greeting, choose an accent color, and package up to three games into a gift page to share with someone.
 
-With three gifts, choose **Side-by-side panels** or **Stacked panels**. With two gifts, choose the same two balanced layouts. A single gift uses the full background without a split layout. Existing links using the older pie-slice layout continue to work.
+## Make it personal
 
-## Create and share a gift
+Write a greeting and add at least one game. Each game can have a gift code and a YouTube video; provide a video link for every game you include. Choose an accent color with the hue slider and color field. For two or three games, arrange the videos side by side or stacked; a single game fills the background.
 
-Open `index.html` in a browser, edit the message and game details, then choose **Preview your gift**. On the cover page, choose **Copy gift link** to share it. The recipient opens the link and unwraps the gift.
+Preview the gift, then copy its link from the cover and send it to the recipient.
 
-To share with other people, first publish this folder on a static web host. A link created while opening the local `index.html` file only works on your computer. Use a YouTube video link for each game before previewing. Videos must allow embedding; links from `youtube.com` and `youtu.be` are supported. Videos start muted; unmute with the button in the top-left, and audio follows the video panel under the pointer. Captions are disabled in embedded YouTube videos.
+## Unwrap a gift
 
-Gift details, including gift codes, are encoded in the share link. Only share it with the intended recipient.
+The recipient opens the link to see the greeting and unwrap the surprise. The reveal shows the games and lets them copy each gift code. Videos start muted; the sound button and volume slider control playback, and enabled audio follows the video panel under the pointer. YouTube videos must allow embedding, and captions are disabled.
 
-## Run locally
-
-Open `index.html` directly in a modern browser, or serve this folder from a static web server.
+Gift details, including codes, are encoded in the share link, not encrypted. Anyone with the link can access them, so share it only with the intended recipient. Older gift links using the pie-slice layout are also supported.
