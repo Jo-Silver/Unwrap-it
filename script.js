@@ -40,6 +40,7 @@ let giftData = defaultGift;
 let activeAudioIndex = 0;
 let activeVideoCount = 0;
 let audioEnabled = false;
+let isRecipientView = false;
 let pickerHue = 0;
 let pickerSaturation = 100;
 let pickerBrightness = 100;
@@ -397,6 +398,7 @@ function decodeGift(value) {
 async function copyGiftLink() {
   const url = new URL(window.location.href);
   url.searchParams.set("gift", encodeGift(giftData));
+  url.searchParams.set("view", "1");
   try {
     await navigator.clipboard.writeText(url.toString());
     linkFeedback.textContent = "Gift link copied. Share it with your recipient!";
@@ -420,6 +422,7 @@ function createYouTubePlayer(index, videoId) {
     controls: 0,
     disablekb: 1,
     fs: 0,
+    iv_load_policy: 3,
     loop: 1,
     mute: audioEnabled ? 0 : 1,
     playsinline: 1,
@@ -442,6 +445,7 @@ function createYouTubePlayer(index, videoId) {
         event.target.setVolume(Math.round(giftVideos[index].volume * 100));
         if (audioEnabled && index === activeAudioIndex) event.target.unMute();
         else event.target.mute();
+        event.target.setLoop(true);
         event.target.playVideo();
         event.target.unloadModule("captions");
         if (videoOverlay) videoOverlay.classList.add("overlay-removed");
@@ -455,6 +459,10 @@ function createYouTubePlayer(index, videoId) {
       onStateChange(event) {
         if (event.data === window.YT.PlayerState.PLAYING && copyFeedback.textContent.startsWith("Video playback was blocked.")) {
           copyFeedback.textContent = "";
+        }
+        if (event.data === window.YT.PlayerState.ENDED) {
+          event.target.seekTo(0, true);
+          event.target.playVideo();
         }
       },
       onError() {
@@ -543,6 +551,9 @@ giftForm.addEventListener("submit", (event) => {
 });
 
 document.getElementById("copyLinkButton").addEventListener("click", copyGiftLink);
+document.querySelector(".brand-mark").addEventListener("click", (event) => {
+  if (isRecipientView) event.preventDefault();
+});
 document.getElementById("headerEditButton").addEventListener("click", () => showScreen(builderScreen));
 document.getElementById("headerPreviewButton").addEventListener("click", () => {
   if (builderScreen.classList.contains("is-active")) {
@@ -645,6 +656,8 @@ if (params.has("gift")) {
   try {
     const sharedGift = decodeGift(params.get("gift"));
     renderGift(sharedGift);
+    isRecipientView = params.get("view") === "1";
+    document.body.classList.toggle("recipient-view", isRecipientView);
     showScreen(giftScreen);
   } catch {
     formFeedback.textContent = "This gift link is invalid. You can create a new gift below.";

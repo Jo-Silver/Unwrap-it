@@ -444,6 +444,11 @@ input {
   justify-self: start;
 }
 
+.recipient-view .header-actions,
+.recipient-view .edit-from-reveal {
+  display: none;
+}
+
 .gift-card,
 .reveal-card {
   position: relative;
