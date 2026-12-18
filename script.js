@@ -2,7 +2,7 @@ const defaultGift = {
   smallMessage: "",
   message: "",
   accent: "#d65f5d",
-  initialVolume: 0.15,
+  initialVolume: 0.05,
   gifts: []
 };
 
@@ -421,7 +421,7 @@ function createYouTubePlayer(index, videoId) {
     disablekb: 1,
     fs: 0,
     loop: 1,
-    mute: 1,
+    mute: audioEnabled ? 0 : 1,
     playsinline: 1,
     playlist: videoId,
     rel: 0
@@ -447,6 +447,9 @@ function createYouTubePlayer(index, videoId) {
         if (videoOverlay) videoOverlay.classList.add("overlay-removed");
       },
       onAutoplayBlocked() {
+        audioEnabled = false;
+        setActiveAudio(activeAudioIndex);
+        updateAudioButton();
         copyFeedback.textContent = "Video playback was blocked. Tap the sound button to try again.";
       },
       onStateChange(event) {
@@ -466,11 +469,12 @@ async function showRevealScreen() {
   showScreen(revealScreen);
   audioButton.hidden = false;
   volumeSlider.hidden = false;
-  volumeSlider.value = String(Math.round((giftData.initialVolume || 0.15) * 100));
+  const initialVolume = defaultGift.initialVolume;
+  volumeSlider.value = String(Math.round(initialVolume * 100));
   copyFeedback.textContent = "";
-  audioEnabled = false;
+  audioEnabled = initialVolume > 0;
   giftVideos.forEach((video) => {
-    video.volume = giftData.initialVolume || 0.15;
+    video.volume = initialVolume;
   });
   setActiveAudio(0);
 
@@ -504,6 +508,9 @@ async function showRevealScreen() {
     videoOverlay.classList.add("overlay-removed");
   }
   if (nativePlayback.length && results.every((result) => result.status === "rejected") && !youtubeVideoIds.some(Boolean)) {
+    audioEnabled = false;
+    setActiveAudio(activeAudioIndex);
+    updateAudioButton();
     copyFeedback.textContent = "Video playback was blocked. Tap the sound button to try again.";
   }
 }
