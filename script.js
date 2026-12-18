@@ -186,7 +186,12 @@ function loadYouTubeApi() {
     };
     const script = document.createElement("script");
     script.src = "https://www.youtube.com/iframe_api";
-    script.onerror = () => reject(new Error("YouTube's player could not be loaded."));
+    script.referrerPolicy = "strict-origin-when-cross-origin";
+    script.onerror = () => {
+      youtubeApiPromise = undefined;
+      script.remove();
+      reject(new Error("YouTube's player could not be loaded."));
+    };
     document.head.appendChild(script);
   });
   return youtubeApiPromise;
@@ -308,6 +313,9 @@ function renderGift(data) {
     else video.src = source;
     video.load();
   });
+  if (data.gifts.some((gift) => getYouTubeVideoId(gift.video))) {
+    loadYouTubeApi().catch(() => {});
+  }
   if (videoOverlay) videoOverlay.classList.remove("overlay-removed");
 }
 
@@ -428,12 +436,23 @@ function createYouTubePlayer(index, videoId) {
     events: {
       onReady(event) {
         youtubeReady[index] = true;
+        const iframe = event.target.getIframe();
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allow = "autoplay; encrypted-media; picture-in-picture";
         event.target.setVolume(Math.round(giftVideos[index].volume * 100));
         if (audioEnabled && index === activeAudioIndex) event.target.unMute();
         else event.target.mute();
         event.target.playVideo();
         event.target.unloadModule("captions");
         if (videoOverlay) videoOverlay.classList.add("overlay-removed");
+      },
+      onAutoplayBlocked() {
+        copyFeedback.textContent = "Video playback was blocked. Tap the sound button to try again.";
+      },
+      onStateChange(event) {
+        if (event.data === window.YT.PlayerState.PLAYING && copyFeedback.textContent.startsWith("Video playback was blocked.")) {
+          copyFeedback.textContent = "";
+        }
       },
       onError() {
         copyFeedback.textContent = "A YouTube video could not be embedded. Check its link and embedding settings.";
@@ -580,21 +599,28 @@ videoSlices.forEach((slice, index) => {
   });
 });
 
-audioButton.addEventListener("click", () => {
+audioButton.addEventListener("click", async () => {
   audioEnabled = !audioEnabled;
+  setActiveAudio(activeAudioIndex);
+  updateAudioButton();
   if (audioEnabled) {
-    giftVideos.forEach((video, index) => {
+    const playbackAttempts = giftVideos.map((video, index) => {
       const gift = giftData.gifts[index];
       if (gift && gift.video && !isYouTubeLink(gift.video)) {
-        video.play();
+        return video.play();
       }
+      return Promise.resolve();
     });
     youtubePlayers.forEach((player, index) => {
       if (player && youtubeReady[index]) player.playVideo();
     });
+    const playbackResults = await Promise.allSettled(playbackAttempts);
+    if (playbackResults.every((result) => result.status === "fulfilled")) {
+      copyFeedback.textContent = "";
+    } else {
+      copyFeedback.textContent = "Video playback is still blocked by your browser. Check its site permissions and try again.";
+    }
   }
-  setActiveAudio(activeAudioIndex);
-  updateAudioButton();
 });
 
 volumeSlider.addEventListener("input", () => {
